@@ -62,6 +62,13 @@ Where WARC files are written and how they rotate is configured **differently** d
 
 In both cases the WARC output directory must exist before you start the crawl.
 
+### XML WARC payloads
+
+This fork stores HTML article pages as XML in the WARC response records. An
+`XmlContentBolt` is inserted between the parser and the `WARCHdfsBolt`; for
+`text/html` content it parses the body with JSoup and serialises it as XHTML5
+before the WARC writer sees it. Other content types pass through unchanged.
+
 
 ## Run the crawl
 
