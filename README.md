@@ -18,6 +18,7 @@ The production crawl is a Storm pipeline defined primarily in [`conf/crawler.flu
 seeds/feeds.txt
   → FileSpout → PreFilterBolt → URLPartitionerBolt → FetcherBolt
   → {NewsSiteMapParserBolt, FeedParserBolt}          (extract article links)
+  → XmlContentBolt (convert HTML responses to XML)
   → WARCHdfsBolt (write content to WARC on disk)
   + StatusUpdaterBolt (write URL states to OpenSearch)
 ```

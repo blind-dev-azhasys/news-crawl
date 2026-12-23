@@ -92,11 +92,14 @@ public class CrawlTopology extends ConfigurableTopology {
         // don't need to parse the pages but need to update their status
         builder.setBolt("ssb", new DummyIndexer(), numWorkers).localOrShuffleGrouping("feed");
 
+        // convert HTML response bodies to XML before writing to WARC
+        builder.setBolt("xml", new XmlContentBolt(), numWorkers).localOrShuffleGrouping("feed");
+
         WARCHdfsBolt warcbolt = getWarcBolt("CC-NEWS");
 
-        // take it from feed default output so that the feed files themselves
-        // don't get included - unless we want them too of course!
-        builder.setBolt("warc", warcbolt, numWorkers).localOrShuffleGrouping("feed");
+        // take it from xml bolt default output so that the WARC records store
+        // XHTML5 instead of raw HTML
+        builder.setBolt("warc", warcbolt, numWorkers).localOrShuffleGrouping("xml");
 
         final Fields furl = new Fields("url");
 

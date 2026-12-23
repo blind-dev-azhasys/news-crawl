@@ -83,8 +83,16 @@ public class XmlContentBolt extends BaseRichBolt {
                 Document doc = Jsoup.parse(new String(content, charset), url);
                 doc.outputSettings().syntax(Document.OutputSettings.Syntax.xml);
 
-                String xml = doc.html();
+                String xml =
+                        "<?xml version=\"1.0\" encoding=\""
+                                + charset.name()
+                                + "\"?>\n"
+                                + doc.html();
                 output = xml.getBytes(charset);
+
+                // Record that the payload is now XML, so the WARC response
+                // headers and any downstream consumers see the right type.
+                metadata.setValue("content-type", "application/xhtml+xml");
 
                 LOG.debug(
                         "Converted {} HTML bytes to {} XML bytes for {}",
