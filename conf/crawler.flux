@@ -108,6 +108,9 @@ bolts:
   - id: "feed"
     className: "org.apache.stormcrawler.bolt.FeedParserBolt"
     parallelism: 1
+  - id: "xml"
+    className: "org.commoncrawl.stormcrawler.news.XmlContentBolt"
+    parallelism: 1
   - id: "ssbolt"
     className: "org.apache.stormcrawler.indexing.DummyIndexer"
     parallelism: 1
@@ -160,6 +163,11 @@ streams:
       type: LOCAL_OR_SHUFFLE
 
   - from: "feed"
+    to: "xml"
+    grouping:
+      type: LOCAL_OR_SHUFFLE
+
+  - from: "xml"
     to: "warc"
     grouping:
       type: LOCAL_OR_SHUFFLE

@@ -92,6 +92,11 @@ under the License.
 			<version>${stormcrawler.version}</version>
 		</dependency>
 		<dependency>
+			<groupId>org.jsoup</groupId>
+			<artifactId>jsoup</artifactId>
+			<version>1.22.2</version>
+		</dependency>
+		<dependency>
 			<groupId>com.github.crawler-commons</groupId>
 			<artifactId>crawler-commons</artifactId>
 			<version>${crawler-commons.version}</version>
